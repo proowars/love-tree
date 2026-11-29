@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#2a0f26">
+<meta name="robots" content="noindex, nofollow">
+<title>Наше дерево 🌸</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌸</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Manrope:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#1c0a18; --bg2:#3a1030; --rose:#ff6f9c; --gold:#ffcf8a; --text:#fff1f6; --muted:#e3b9cf;
+  --glass:rgba(255,255,255,.08); --line:rgba(255,200,220,.18); --r:22px;
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{
+  font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--text);
+  background:
+    radial-gradient(1000px 650px at 10% -10%, #7a1f4a 0%, transparent 60%),
+    radial-gradient(900px 600px at 100% 110%, #5a2a1f 0%, transparent 55%),
+    linear-gradient(165deg,var(--bg2),var(--bg1));
+  background-attachment:fixed;overflow-x:hidden;
+}
+#bg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#app{position:relative;z-index:1;min-height:100dvh;display:flex;flex-direction:column;align-items:center;
+  padding:max(18px,env(safe-area-inset-top)) 16px max(40px,env(safe-area-inset-bottom))}
+.wrap{width:100%;max-width:520px;animation:in .6s ease both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@keyframes floatUp{to{transform:translateY(-70px);opacity:0}}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-2.5deg)}75%{transform:rotate(2deg)}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 0 rgba(255,170,200,0))}50%{filter:drop-shadow(0 0 22px rgba(255,170,200,.65))}}
+
+h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:600}
+h1{font-size:clamp(26px,7.5vw,34px);text-align:center;line-height:1.2}
+h2{font-size:24px}
+.sub{color:var(--muted);text-align:center;margin-top:6px;font-family:'Caveat',cursive;font-size:22px}
+.hd{margin-bottom:16px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--glass);border:1px solid var(--line);
+  border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--muted)}
+.pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0 2px}
+
+.card{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);padding:20px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 50px -25px rgba(0,0,0,.6)}
+.card+.card{margin-top:14px}
+.center{text-align:center}
+
+.stage{text-align:center;margin-bottom:6px}
+.stage b{font-family:'Playfair Display',serif;font-size:21px}
+.bar{height:10px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin:10px 0 4px;border:1px solid var(--line)}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#ff6f9c,#ffcf8a,#ff9ecb);
+  transition:width 1s cubic-bezier(.3,.8,.4,1);width:0%}
+.barlabel{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+
+.treebox{position:relative;display:flex;justify-content:center;margin:6px 0 2px;cursor:pointer;user-select:none;-webkit-user-select:none}
+.treebox svg{width:min(78vw,300px);height:auto;overflow:visible}
+.treebox.shake svg{animation:shake .45s}
+.taphint{text-align:center;color:var(--muted);font-size:13px;margin-top:-2px}
+.droplet{position:absolute;font-size:20px;pointer-events:none;animation:drop .9s ease-in forwards}
+@keyframes drop{from{transform:translateY(-10px);opacity:1}to{transform:translateY(60px);opacity:0}}
+.popword{position:absolute;left:50%;top:40%;transform:translateX(-50%);font-family:'Caveat',cursive;font-size:24px;
+  color:#ffd9e8;pointer-events:none;animation:floatUp 1.3s ease-out forwards;white-space:nowrap}
+
+.limitbox{display:flex;justify-content:center;gap:16px;margin-top:10px;font-size:13px;color:var(--muted)}
+.limitbox b{color:var(--text)}
+
+textarea,input[type=text]{width:100%;font:inherit;font-size:15px;color:var(--text);background:rgba(255,255,255,.06);
+  border:1px solid var(--line);border-radius:14px;padding:12px 14px;outline:none;resize:none}
+textarea:focus,input[type=text]:focus{border-color:var(--rose)}
+.feedrow{display:flex;gap:8px;margin-top:10px}
+.feedrow textarea{flex:1;min-height:46px}
+
+.btn{font:inherit;font-weight:700;font-size:15px;color:#3a0f2b;background:linear-gradient(135deg,#ffd9e8,#ff8fb3);
+  border:0;border-radius:999px;padding:12px 20px;cursor:pointer;box-shadow:0 10px 26px -10px rgba(255,100,150,.7);
+  transition:transform .15s,box-shadow .2s;white-space:nowrap}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:var(--glass);color:var(--text);border:1px solid var(--line);box-shadow:none}
+.btn.pink{background:linear-gradient(135deg,#ffc2d9,#ff7eb3);color:#3a0f2b;box-shadow:0 10px 26px -10px rgba(255,90,150,.7)}
+.btn:disabled{opacity:.45;cursor:default;box-shadow:none}
+.row{display:flex;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+
+.feed-fb{min-height:22px;margin-top:8px;font-size:14px;color:#ffd9e8;font-style:italic;text-align:center}
+
+.jar summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:center;gap:8px}
+.jar summary::-webkit-details-marker{display:none}
+.jar summary:before{content:'▸';transition:transform .2s}
+.jar[open] summary:before{transform:rotate(90deg)}
+.jarlist{margin-top:12px;display:grid;gap:8px;max-height:220px;overflow:auto}
+.jaritem{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.jaritem time{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.jarempty{color:var(--muted);font-size:14px;text-align:center;padding:6px 0}
+
+.lettersgrid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.letterchip{font:inherit;font-size:13px;font-weight:700;background:rgba(255,255,255,.06);border:1px solid var(--line);
+  color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.letterchip:hover{background:rgba(255,255,255,.1)}
+.letterchip.locked{opacity:.4;cursor:default}
+
+/* overlay / modal letters */
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(6,12,8,.82);backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;padding:22px}
+.paper{width:100%;max-width:420px;background:linear-gradient(160deg,#fff8ee,#ffe6d2);color:#3a2a1d;border-radius:8px;
+  padding:26px 22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);font-family:'Caveat',cursive;font-size:25px;line-height:1.35;
+  max-height:80vh;overflow:auto;animation:pop .4s ease both}
+.paper .pl{font-weight:700;color:#b0366b;margin-bottom:10px;font-size:22px}
+.paper .pt{white-space:pre-wrap}
+.paper .sig{text-align:right;margin-top:14px;color:#b0366b}
+.paper .close{margin-top:18px;width:100%}
+
+.unlockbox{text-align:center}
+.unlockbox .big{font-size:56px;margin-bottom:6px;animation:glow 1.6s infinite}
+
+.foot{text-align:center;margin:22px 0 4px;font-family:'Caveat',cursive;font-size:22px;color:var(--muted)}
+.tiny{text-align:center;font-size:12px;color:var(--muted);opacity:.65;margin-top:6px}
+.resetlink{background:none;border:0;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer;opacity:.5}
+
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<main id="app"></main>
+
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   НАСТРОЙКИ — меняй здесь. Чем личнее письма, тем сильнее эффект.
+   ===================================================================== */
+const CONFIG = {
+  herName: "Солнышко",
+  yourName: "Твой любимый",
+
+  storageKey: "loveTree_v1",
+
+  // Очки за разные действия
+  dailyBase: 8,              // очки просто за заход в новый день
+  dailyStreakStep: 2,        // + за каждый день стрика подряд (с накоплением)
+  dailyStreakCap: 20,        // максимум очков от стрика за день
+
+  waterPoints: 3,            // очки за один "полив" (клик по дереву)
+  waterLimitPerDay: 4,
+
+  feedPoints: 5,             // очки за одно "тёплое слово"
+  feedLimitPerDay: 3,
+  feedMinLen: 2,
+
+  // Короткие реплики при поливе
+  waterReplies: [
+    "Спасибо за заботу — рядом с тобой я расту быстрее 💗",
+    "Я чувствую каждое твоё прикосновение. Останься ещё ненадолго 🌸",
+    "От тебя я становлюсь живее. Не только листьями — всем собой 💞",
+    "Твои руки тёплые. Как и всё, что ты делаешь 🌷",
+    "Ещё капелька — и я снова тянусь к тебе всеми ветками 🌹",
+  ],
+
+  // Ответы «духа дерева» на тёплые слова
+  treeReplies: [
+    "Я сохраню это слово в самом сердце ствола. Там, где теплее всего 💖",
+    "Ты только что подарила мне новый цветок. Я ращу их из твоих слов 🌸",
+    "Каждая твоя фраза — как объятие изнутри 💞",
+    "Я расту не от воды. Я расту от того, что ты рядом 🌹",
+    "Дерево улыбнулось бы, если бы умело 🌸",
+    "Если бы у меня было сердце — оно билось бы для тебя 💗",
+    "Твои слова тёплые, как руки того, кто тебя любит 🤍",
+    "Я бы обнял тебя ветками, если бы мог дотянуться 🌿💗",
+  ],
+
+  // Этапы роста: at — очки, с которых начинается этап; letter — текст письма, открывается при первом достижении
+  milestones: [
+    { at: 0,   name: "Семечко",
+      letter: "Это только начало. Здесь, под землёй, уже есть всё, чтобы вырасти во что-то большое.\n\nСпасибо, что посадила его вместе со мной 🌱" },
+    { at: 15,  name: "Росток",
+      letter: "Смотри — пробился первый росток!\n\nТак же, как и мы когда-то: маленький шаг, а потом вдруг — целая жизнь вместе 🌿" },
+    { at: 40,  name: "Маленькое деревце",
+      letter: "Деревце подрастает каждый раз, когда ты сюда заходишь.\n\nЗначит, ты правда рядом. А это главное 🌳💚" },
+    { at: 90,  name: "Молодое дерево",
+      letter: "У него уже есть собственный характер — совсем как у нас двоих.\n\nЯ рад растить это дерево вместе с тобой 🌲✨" },
+    { at: 160, name: "Цветущее дерево",
+      letter: "Первые цветы! Это все те тёплые слова, которые ты ему прошептала.\n\nКаждое из них — теперь часть этого дерева. И часть меня 🌸💖" },
+    { at: 260, name: "Дерево нашей любви",
+      letter: "Вот и оно — большое, живое, настоящее.\n\nОно будет расти и дальше, сколько бы ты ни заходила. Так же, как моя любовь к тебе — ей тоже некуда останавливаться.\n\nЯ люблю тебя 💖🌳" },
+  ],
+};
+/* ===================== конец настроек ===================== */
+
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth()+1).toString().padStart(2,'0') + '-' + d.getDate().toString().padStart(2,'0'); };
+const daysBetween = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
+const maxPoints = CONFIG.milestones[CONFIG.milestones.length - 1].at;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- фон: летающие листья/сердца ---------- */
+const bgC = $('#bg'), bctx = bgC.getContext('2d');
+let W=0,H=0;
+function resize(){ const dpr=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight; bgC.width=W*dpr; bgC.height=H*dpr; bctx.setTransform(dpr,0,0,dpr,0,0); }
+resize(); addEventListener('resize', resize);
+const GLYPHS=['🌸','✦','♥'];
+const mk = init => ({x:Math.random()*W,y:init?Math.random()*H:H+20,s:10+Math.random()*16,v:.2+Math.random()*.5,a:.07+Math.random()*.18,w:Math.random()*6.28,g:GLYPHS[Math.random()*GLYPHS.length|0]});
+const floaters = Array.from({length: reduce?0:26}, () => mk(true));
+function frame(){
+  bctx.clearRect(0,0,W,H);
+  for(const f of floaters){ f.y-=f.v; f.w+=.01; f.x+=Math.sin(f.w)*.3; if(f.y<-30) Object.assign(f, mk(false));
+    bctx.font=f.s+'px serif'; bctx.fillStyle='rgba(255,160,200,'+f.a+')'; bctx.fillText(f.g,f.x,f.y); }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ---------- данные ---------- */
+function load(){
+  let d;
+  try{ d = JSON.parse(localStorage.getItem(CONFIG.storageKey) || 'null'); }catch(e){ d=null; }
+  if(!d) d = { points:0, lastSeen:0, lastVisitDate:null, streak:0, waterDate:null, waterCount:0,
+               feedDate:null, feedCount:0, unlocked:[0], phrases:[] };
+  if(!Array.isArray(d.unlocked)) d.unlocked = [0];
+  if(!Array.isArray(d.phrases)) d.phrases = [];
+  return d;
+}
+let state = load();
+function save(){ try{ localStorage.setItem(CONFIG.storageKey, JSON.stringify(state)); }catch(e){} }
+
+function stageFor(points){
+  let idx = 0;
+  for(let i=0;i<CONFIG.milestones.length;i++) if(points >= CONFIG.milestones[i].at) idx = i;
+  return idx;
+}
+function applyDailyBonus(){
+  const t = todayStr();
+  if(state.lastVisitDate === t) return 0;
+  let streak = state.streak || 0;
+  if(state.lastVisitDate){
+    const gap = daysBetween(state.lastVisitDate, t);
+    streak = gap === 1 ? streak + 1 : 1;
+  } else streak = 1;
+  state.streak = streak;
+  state.lastVisitDate = t;
+  state.waterDate = null; state.waterCount = 0;
+  state.feedDate = null; state.feedCount = 0;
+  const bonus = Math.min(CONFIG.dailyBase + (streak - 1) * CONFIG.dailyStreakStep, CONFIG.dailyBase + CONFIG.dailyStreakCap);
+  state.points += bonus;
+  return bonus;
+}
+function waterLeft(){ return state.waterDate === todayStr() ? Math.max(CONFIG.waterLimitPerDay - state.waterCount, 0) : CONFIG.waterLimitPerDay; }
+function feedLeft(){ return state.feedDate === todayStr() ? Math.max(CONFIG.feedLimitPerDay - state.feedCount, 0) : CONFIG.feedLimitPerDay; }
+
+/* ---------- дерево (SVG, phyllotaxis-листья) ---------- */
+function treeSVG(ratio){
+  ratio = Math.max(0, Math.min(1, ratio));
+  const trunkH = 36 + ratio * 150;
+  const trunkW = 10 + ratio * 14;
+  const baseY = 300, baseX = 150;
+  const topY = baseY - trunkH;
+  const canopyR = 34 + ratio * 70;
+  const canopyOpacity = Math.min(ratio * 2.2, 1);
+  const heartsN = Math.min(Math.floor(ratio * 46), 46);
+  const ga = 137.508 * Math.PI / 180;
+  let hearts = '';
+  for(let i=0;i<heartsN;i++){
+    const r = canopyR * 0.92 * Math.sqrt((i+0.5)/heartsN);
+    const a = i * ga;
+    const hx = baseX + r*Math.cos(a), hy = (topY-canopyR*.25) + r*Math.sin(a)*.82;
+    const sz = 9 + (i % 5);
+    const hc = (i % 2) ? '#ff4f7b' : '#ffd27a';
+    hearts += '<text x="'+hx.toFixed(1)+'" y="'+hy.toFixed(1)+'" font-size="'+sz+'" text-anchor="middle" fill="'+hc+'" opacity="'+(0.6+((i%3)*.14)).toFixed(2)+'">❤</text>';
+  }
+  const blobs = [0,1,2].map(i=>{
+    const dx=[-1,1,0][i]*canopyR*.42, dy=[0.12,0.12,-0.45][i]*canopyR;
+    const r = canopyR*(i===2?0.78:0.62);
+    return '<circle cx="'+(baseX+dx).toFixed(1)+'" cy="'+(topY-canopyR*.25+dy).toFixed(1)+'" r="'+r.toFixed(1)+'" fill="url(#leafg)" opacity="'+canopyOpacity.toFixed(2)+'"/>';
+  }).join('');
+  return ''+
+    '<ellipse cx="'+baseX+'" cy="'+(baseY+6)+'" rx="'+(40+ratio*34)+'" ry="10" fill="rgba(0,0,0,.28)"/>'+
+    '<rect x="'+(baseX-trunkW/2).toFixed(1)+'" y="'+topY.toFixed(1)+'" width="'+trunkW.toFixed(1)+'" height="'+trunkH.toFixed(1)+'" rx="'+(trunkW/2).toFixed(1)+'" fill="url(#trunkg)"/>'+
+    blobs + hearts;
+}
+function svgDefs(){
+  return '<defs>'+
+    '<linearGradient id="trunkg" x1="0" y1="0" x2="1" y2="0">'+
+      '<stop offset="0" stop-color="#5b3a22"/><stop offset="1" stop-color="#8a5a35"/></linearGradient>'+
+    '<radialGradient id="leafg" cx=".35" cy=".3" r=".9">'+
+      '<stop offset="0" stop-color="#ffe3ee"/><stop offset=".55" stop-color="#ff9ecb"/><stop offset="1" stop-color="#e2558a"/></radialGradient>'+
+  '</defs>';
+}
+
+/* ---------- анимация роста ---------- */
+let visualPoints = state.lastSeen || 0;
+let rafId = null;
+function render(){
+  const idx = stageFor(visualPoints);
+  const cur = CONFIG.milestones[idx];
+  const next = CONFIG.milestones[idx+1];
+  const ratio = visualPoints / maxPoints;
+  const g = $('#treeG'); if(g) g.innerHTML = treeSVG(ratio);
+  const st = $('#stageName'); if(st) st.textContent = cur.name;
+  const pts = $('#ptsNow'); if(pts) pts.textContent = Math.round(visualPoints);
+  const bar = $('#bar'); const bl = $('#barLabel');
+  if(bar){
+    if(next){
+      const span = next.at - cur.at;
+      const local = Math.max(0, Math.min(1, (visualPoints - cur.at) / span));
+      bar.style.width = (local*100).toFixed(1)+'%';
+      if(bl) bl.textContent = Math.max(0, Math.ceil(next.at - visualPoints)) + ' очк. до этапа «'+next.name+'»';
+    } else {
+      bar.style.width = '100%';
+      if(bl) bl.textContent = 'Дерево выросло полностью — и продолжает цвести 💚';
+    }
+  }
+  renderLetters(idx);
+  const wl=$('#waterLeft'), fl=$('#feedLeft'), sk=$('#streakN');
+  if(wl) wl.textContent = waterLeft();
+  if(fl) fl.textContent = feedLeft();
+  if(sk) sk.textContent = state.streak || 0;
+  const wb=$('#waterBtnHint'), fb=$('#feedBtn');
+  if(wb) wb.textContent = waterLeft()>0 ? 'Нажми на дерево, чтобы полить 💧' : 'Дерево напилось на сегодня — приходи завтра 🌙';
+  if(fb) fb.disabled = feedLeft()<=0;
+}
+function animateTo(target, onDone){
+  cancelAnimationFrame(rafId);
+  const start = visualPoints, delta = target - start;
+  if(Math.abs(delta) < .01){ visualPoints = target; render(); if(onDone) onDone(); return; }
+  const dur = Math.max(500, Math.min(1700, Math.abs(delta) * 22));
+  const t0 = performance.now();
+  const ease = x => 1 - Math.pow(1-x, 3);
+  function step(t){
+    const p = Math.min((t - t0) / dur, 1);
+    visualPoints = start + delta * ease(p);
+    render();
+    if(p < 1) rafId = requestAnimationFrame(step);
+    else { visualPoints = target; render(); if(onDone) onDone(); }
+  }
+  rafId = requestAnimationFrame(step);
+}
+
+/* ---------- письма / разблокировки ---------- */
+function renderLetters(curIdx){
+  const wrap = $('#lettersGrid'); if(!wrap) return;
+  wrap.innerHTML = CONFIG.milestones.map((m,i) => {
+    const unlocked = state.unlocked.includes(i);
+    return unlocked
+      ? '<button class="letterchip" data-i="'+i+'">💌 '+esc(m.name)+'</button>'
+      : '<span class="letterchip locked">🔒 '+esc(m.name)+'</span>';
+  }).join('');
+  wrap.querySelectorAll('.letterchip:not(.locked)').forEach(b => b.onclick = () => openLetter(+b.dataset.i, false));
+}
+function openLetter(i, isNew){
+  const m = CONFIG.milestones[i];
+  const ov = document.createElement('div');
+  ov.className = 'overlay';
+  ov.innerHTML = (isNew
+      ? '<div class="paper"><div class="unlockbox"><div class="big">🌳✨</div><p class="pl">Новый этап: «'+esc(m.name)+'»</p>'
+      : '<div class="paper"><p class="pl">«'+esc(m.name)+'»</p>') +
+    '<p class="pt">'+esc(m.letter)+'</p><p class="sig">— '+esc(CONFIG.yourName)+'</p>' +
+    (isNew ? '</div>' : '') +
+    '<button class="btn pink close">Закрыть</button></div>';
+  document.body.appendChild(ov);
+  const close = () => ov.remove();
+  ov.querySelector('.close').onclick = close;
+  ov.onclick = e => { if(e.target === ov) close(); };
+}
+function checkUnlocks(afterAnimate){
+  const idx = stageFor(state.points);
+  const newOnes = [];
+  for(let i=0;i<=idx;i++) if(!state.unlocked.includes(i)) { state.unlocked.push(i); newOnes.push(i); }
+  if(newOnes.length){ save(); setTimeout(() => newOnes.forEach((i,k) => setTimeout(() => openLetter(i, true), k*650)), afterAnimate?300:0); }
+}
+
+/* ---------- ui ---------- */
+function build(){
+  const idx0 = stageFor(visualPoints);
+  const root = document.createElement('div');
+  root.className = 'wrap';
+  root.innerHTML =
+    '<header class="hd"><h1>Наше дерево 🌸</h1><p class="sub">Растёт каждый раз, когда ты рядом</p>'+
+    '<div class="pills"><span class="pill">🔥 <span id="streakN">0</span> дн. подряд</span>'+
+    '<span class="pill">❤ <span id="ptsNow">0</span> очков</span></div></header>'+
+
+    '<div class="card center">'+
+      '<div class="stage"><b id="stageName">Семечко</b></div>'+
+      '<div class="bar"><i id="bar"></i></div><div class="barlabel"><span id="barLabel"></span></div>'+
+      '<div class="treebox" id="treebox"><svg viewBox="0 0 300 300">'+svgDefs()+'<g id="treeG"></g></svg></div>'+
+      '<p class="taphint" id="waterBtnHint">Нажми на дерево, чтобы полить 💧</p>'+
+      '<div class="limitbox"><span>💧 полив: <b id="waterLeft">4</b>/'+CONFIG.waterLimitPerDay+'</span>'+
+      '<span>✉️ слова: <b id="feedLeft">3</b>/'+CONFIG.feedLimitPerDay+'</span></div>'+
+    '</div>'+
+
+    '<div class="card">'+
+      '<h2 class="center" style="font-size:18px;margin-bottom:4px">Шепни дереву что-нибудь тёплое</h2>'+
+      '<p class="sub" style="margin-top:0">Любое слово становится частью его кроны</p>'+
+      '<div class="feedrow"><textarea id="feedInput" maxlength="220" placeholder="Например: я так рада, что ты есть…"></textarea>'+
+      '<button class="btn pink" id="feedBtn">Шепнуть</button></div>'+
+      '<p class="feed-fb" id="feedFb"></p>'+
+      '<details class="jar"><summary>🫙 Банка тёплых слов (<span id="jarCount">0</span>)</summary>'+
+      '<div class="jarlist" id="jarList"></div></details>'+
+    '</div>'+
+
+    '<div class="card">'+
+      '<h2 class="center" style="font-size:18px;margin-bottom:6px">Письма дерева</h2>'+
+      '<p class="sub" style="margin-top:0">Открываются по мере роста</p>'+
+      '<div class="lettersgrid" id="lettersGrid"></div>'+
+    '</div>'+
+
+    '<p class="foot">— '+esc(CONFIG.yourName)+'</p>'+
+    '<p class="tiny">Дерево растёт на этом устройстве — заходи по одной и той же ссылке 🌱</p>'+
+    '<p class="center" style="margin-top:6px"><button class="resetlink" id="resetBtn">посадить заново</button></p>';
+  $('#app').replaceChildren(root);
+
+  const box = $('#treebox');
+  box.addEventListener('pointerdown', e => {
+    if(waterLeft() <= 0){ shakeHint(); return; }
+    state.waterDate = todayStr();
+    state.waterCount = (state.waterCount||0) + 1;
+    state.points += CONFIG.waterPoints;
+    save();
+    box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
+    dropEmoji(e.clientX, e.clientY, '💧');
+    popText(pick(CONFIG.waterReplies));
+    animateTo(state.points, () => checkUnlocks(true));
+  });
+
+  $('#feedBtn').onclick = () => {
+    const ta = $('#feedInput');
+    const val = ta.value.trim();
+    const fb = $('#feedFb');
+    if(val.length < CONFIG.feedMinLen){ fb.textContent = 'Напиши чуть больше 🙂'; return; }
+    if(feedLeft() <= 0){ fb.textContent = 'На сегодня дерево уже наслушалось тёплых слов — возвращайся завтра 🌙'; return; }
+    state.feedDate = todayStr();
+    state.feedCount = (state.feedCount||0) + 1;
+    state.points += CONFIG.feedPoints;
+    state.phrases.unshift({ text: val, date: new Date().toISOString() });
+    if(state.phrases.length > 200) state.phrases.length = 200;
+    save();
+    ta.value = '';
+    fb.textContent = pick(CONFIG.treeReplies);
+    popText('+' + CONFIG.feedPoints + ' 🌿', true);
+    renderJar();
+    animateTo(state.points, () => checkUnlocks(true));
+  };
+
+  $('#resetBtn').onclick = () => {
+    if(!confirm('Посадить дерево заново? Весь прогресс и слова удалятся.')) return;
+    localStorage.removeItem(CONFIG.storageKey);
+    location.reload();
+  };
+
+  renderJar();
+  render();
+}
+function shakeHint(){
+  const h = $('#waterBtnHint'); if(!h) return;
+  h.style.color = '#ff9ab0';
+  setTimeout(() => h.style.color = '', 700);
+}
+function dropEmoji(x,y,g){
+  const el = document.createElement('div');
+  el.className='droplet'; el.textContent=g;
+  el.style.left=(x-10)+'px'; el.style.top=(y-30)+'px'; el.style.position='fixed';
+  document.body.appendChild(el); setTimeout(()=>el.remove(),900);
+}
+function popText(text, small){
+  const box = $('#treebox'); if(!box) return;
+  const el = document.createElement('div');
+  el.className='popword'; el.textContent=text;
+  if(small) el.style.fontSize='18px';
+  box.appendChild(el);
+  setTimeout(()=>el.remove(),1300);
+}
+function renderJar(){
+  const list = $('#jarList'), count = $('#jarCount');
+  if(!list) return;
+  count.textContent = state.phrases.length;
+  list.innerHTML = state.phrases.length
+    ? state.phrases.slice(0,60).map(p => {
+        const d = new Date(p.date);
+        const ds = isNaN(d) ? '' : d.toLocaleDateString('ru-RU', {day:'numeric',month:'long'});
+        return '<div class="jaritem">'+esc(p.text)+'<time>'+ds+'</time></div>';
+      }).join('')
+    : '<p class="jarempty">Здесь появятся твои тёплые слова 🌿</p>';
+}
+const lastPick = {k:-1};
+function pick(list){ let i; do{ i=Math.random()*list.length|0; }while(list.length>1 && i===lastPick.k); lastPick.k=i; return list[i]; }
+
+/* ---------- старт ---------- */
+function start(){
+  const bonus = applyDailyBonus();
+  save();
+  build();
+  const target = state.points;
+  animateTo(target, () => {
+    state.lastSeen = state.points; save();
+    checkUnlocks(false);
+  });
+}
+start();
+})();
+</script>
+</body>
+</html>
